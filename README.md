@@ -55,15 +55,3 @@ variance     = estimated - actual      (موجب = التكلفة أقل من ا
 **الـstatusbar مش clickable عن قصد.** أودو لما بتدوس على الحالة بيكتب القيمة ويحفظ على طول من غير ما يعدّي على الأزرار، فكان ممكن شحنة `draft` تتحول `delivered` وتتخطى الشروط. الحالة بتتحرك بأزرار الهيدر بس: Confirm Booking ← Start Transit ← Mark Delivered، وCancel / Reset to Draft.
 
 ---
-
-## 4) قواعد لازم تفتكرها وانت بتعدّل
-
-- **متعملش بنود تقدير بإيدك لكل الفئات** — `_ensure_estimate_lines` بتعملهم، وفيه قيد `UNIQUE(shipment_id, category)` هيرفض التكرار. عدّل الـ`amount` على البند الموجود.
-- **التحويل للعملة** بيحصل في `amount_company_currency` بس، وكل الحسابات فوقه. متجمعش `amount` مباشرة.
-- **فئة جديدة** = سطر في `COST_CATEGORIES` في `exp_out_shipment_cost.py`. بعدها اعمل upgrade، والشحنات القديمة تنضافلها البند بالفئة الجديدة من زر `action_add_missing_categories` (أو migration لو عايزه أوتوماتيك).
-- **حالة جديدة** = عدّل `status` selection + أضف `action_*` + زر في الـform + خد بالك من `_compute_profitability` لو ليها تأثير.
-- **عمود جديد في التقرير** = أضف method بترجع list of dicts زي `_get_category_comparison`، واستدعيها من الـQWeb.
-- **الأرقام كلها بعملة الشركة** في الشحنة والتقارير، حتى لو البند بالدولار.
-- **متخليش الـstatusbar clickable** — هيتخطى `action_book` / `action_start_transit` / `action_mark_delivered` ويسمح بحالات مش منطقية.
-- **Copy from estimate مش بيلمس البنود الموجودة** — بيضيف بس الفئات اللي عندها تقدير ومفيهاش تكلفة فعلية.
-
