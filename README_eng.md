@@ -1,6 +1,6 @@
 # Export Shipment Profitability (`exp_out`)
 
-Odoo 19 module. Phase 1 of an export management flow: it adds the one thing the
+it adds the one thing the
 standard sale/stock flow does not give you, the actual profitability of a single
 export shipment.
 
