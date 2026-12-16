@@ -21,20 +21,6 @@
 
 ---
 
-## 2) الموديلات والعلاقات
-
-```
-
-**exp.out.shipment** — `name` (سيكوينس)، `sale_order_id` (إجباري)، `partner_id` (بياخده من الأمر)، `status`، المواني، الحاوية، الـ Incoterm، الناقل، B/L، تواريخ مخططة وفعلية، ومبالغ محسوبة: `estimated_cost`, `actual_cost`, `revenue_amount`, `estimated_profit`, `actual_profit`, `margin_pct`, `variance_amount`, `variance_pct`.
-
-**exp.out.shipment.cost** — `category`, `amount`, `currency_id`, `date`, `vendor_bill_id` (اختياري)، و`amount_company_currency` محسوب بسعر تاريخ التكلفة.
-
-**exp.out.shipment.estimate** — نفس الفئات، `amount` و`amount_company_currency`، وبيحسب `actual_amount` و`variance_amount` و`variance_pct` لكل فئة.
-
-**exp.out.port** — `code` (UN/LOCODE، فريد)، `name`، `country_id`، `port_type` (sea/air/inland).
-
----
-
 ## 3) إزاي الشغل بيمشي
 
 1. أمر بيع مؤكد.
