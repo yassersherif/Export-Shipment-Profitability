@@ -170,23 +170,4 @@ Stored computed fields mean the profitability list and the category list can be
 sorted, filtered and grouped in SQL like any other column, without a custom
 report engine.
 
-## Tests
 
-`tests/test_exp_out_shipment.py` covers the sale order link, sequence numbering,
-cost roll-up, variance and margin maths, foreign-currency conversion on cost and
-estimate lines, cost grouping by category, date validation, the status flow, the
-multi-company rule, the sale order smart button, the port master (seeded codes,
-search by code / spaced code / name, code normalisation and validation, unique
-code, smart button), the estimate lines (one per category on create, sum into
-the single estimated total, unique per category, actual and variance per
-category, adding missing categories back) and the per-category comparison rows.
-Run with:
-
-```
-odoo-bin -d <db> -u exp_out --test-enable --stop-after-init
-```
-
-## Not in this phase
-
-Dashboards, document generation, letters of credit and customs declarations are
-deliberately out of scope.
