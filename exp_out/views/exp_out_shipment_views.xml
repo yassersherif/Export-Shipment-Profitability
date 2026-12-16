@@ -33,6 +33,34 @@
                     <div class="oe_title">
                         <h1><field name="name" readonly="1"/></h1>
                     </div>
+                    <table class="eo_strip">
+                        <tr>
+                            <td class="eo_strip_hl">
+                                <div class="eo_strip_lbl">Actual profit</div>
+                                <div class="eo_strip_val">
+                                    <field name="actual_profit" widget="float" options="{'precision': 2}" readonly="1" nolabel="1"/>
+                                </div>
+                                <div class="eo_strip_hint">Revenue and cost in the Profitability section below</div>
+                            </td>
+                            <td>
+                                <div class="eo_strip_lbl">Margin</div>
+                                <div class="eo_strip_val">
+                                    <field name="margin_pct" widget="float" options="{'precision': 2}" readonly="1" nolabel="1"/>
+                                    <span class="eo_pct">%</span>
+                                </div>
+                                <div class="eo_strip_hint">Actual profit over revenue</div>
+                            </td>
+                            <td>
+                                <div class="eo_strip_lbl">Variance</div>
+                                <div class="eo_strip_val eo_strip_neg">
+                                    <field name="variance_amount" widget="float" options="{'precision': 2}" readonly="1" nolabel="1"/>
+                                </div>
+                                <div class="eo_strip_hint">
+                                    <field name="variance_pct" widget="float" options="{'precision': 2}" readonly="1" nolabel="1"/>% against the estimate
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
                     <group>
                         <group string="Shipment">
                             <field name="sale_order_id" options="{'no_create': True}"/>
@@ -63,10 +91,6 @@
                             <field name="estimated_cost"/>
                             <field name="actual_cost"/>
                             <field name="estimated_profit"/>
-                            <field name="actual_profit"/>
-                            <field name="margin_pct"/>
-                            <field name="variance_amount"/>
-                            <field name="variance_pct"/>
                         </group>
                     </group>
                     <notebook>
@@ -79,12 +103,12 @@
                             <field name="estimate_line_ids"
                                    context="{'default_shipment_id': id, 'default_company_id': company_id}">
                                 <list string="Estimated Cost by Category" editable="bottom">
-                                    <field name="category"/>
-                                    <field name="amount" string="Estimated" sum="Estimated"/>
-                                    <field name="actual_amount" sum="Actual"/>
-                                    <field name="variance_amount" sum="Variance"/>
-                                    <field name="variance_pct"/>
-                                    <field name="currency_id" groups="base.group_multi_currency" optional="hide"/>
+                                    <field name="category" width="26%"/>
+                                    <field name="amount" string="Estimated" sum="Estimated" width="16%"/>
+                                    <field name="actual_amount" sum="Actual" width="16%"/>
+                                    <field name="variance_amount" sum="Variance" width="16%"/>
+                                    <field name="variance_pct" width="11%"/>
+                                    <field name="currency_id" groups="base.group_multi_currency" optional="hide" width="9%"/>
                                     <field name="amount_company_currency" optional="hide" sum="Estimated (Company)"/>
                                     <field name="date" optional="hide"/>
                                     <field name="company_id" column_invisible="True"/>

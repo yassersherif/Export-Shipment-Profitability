@@ -1,0 +1,101 @@
+// ============================================================================
+// exp_out — shipment form
+// ----------------------------------------------------------------------------
+// The three figures that matter (actual profit, margin, variance) sit in a
+// strip under the shipment reference instead of being buried in the
+// Profitability group. Presentation only.
+// ============================================================================
+
+.o_form_view {
+
+    table.eo_strip {
+        width: 100%;
+        max-width: 100%;
+        table-layout: fixed;
+        border-collapse: collapse;
+        margin: 10px 0 16px 0;
+
+        td {
+            width: 33.33%;
+            box-sizing: border-box;
+            overflow: hidden;
+            word-wrap: break-word;
+            padding: 10px 14px;
+            border: 1px solid #ece8f3;
+            background: #fbfaff;
+            vertical-align: top;
+        }
+
+        td.eo_strip_hl {
+            background: #6B2F7F;
+            border-color: #6B2F7F;
+
+            .eo_strip_lbl, .eo_strip_hint { color: #e2cfe9; }
+            .eo_strip_val, .eo_strip_val .o_field_widget { color: #fff; }
+        }
+
+        .eo_strip_lbl {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #8a8398;
+        }
+
+        .eo_strip_val {
+            font-size: 19px;
+            font-weight: 700;
+            line-height: 1.25;
+            color: #2B1B4A;
+
+            .o_field_widget { font-size: 19px; font-weight: 700; color: #2B1B4A; }
+            .eo_pct { font-size: 13px; font-weight: 600; }
+        }
+
+        .eo_strip_hint {
+            font-size: 10px;
+            color: #9a94a8;
+            margin-top: 1px;
+
+            .o_field_widget { font-size: 10px; color: #9a94a8; }
+        }
+    }
+
+    // the status bar keeps Odoo's look, only the current step takes the accent
+    .o_statusbar_status .o_arrow_button.o_arrow_button_current {
+        background-color: #6B2F7F !important;
+        border-color: #6B2F7F !important;
+        color: #fff !important;
+    }
+
+    .o_notebook .nav-link.active {
+        color: #6B2F7F;
+        border-bottom: 2px solid #6B2F7F;
+        font-weight: 600;
+    }
+}
+
+// ----------------------------------------------------------------------------
+// Cost lines / estimate lines: the cells read like a sheet, not like a form.
+// No boxes around every value; the border only shows while a cell is edited.
+// ----------------------------------------------------------------------------
+.o_form_view .o_field_one2many .o_list_renderer {
+
+    td .o_field_widget {
+        input, .o_input, select {
+            border: 0 !important;
+            background: transparent !important;
+            box-shadow: none !important;
+            padding: 0 2px;
+        }
+
+        input:focus, .o_input:focus {
+            border-bottom: 1px solid #6B2F7F !important;
+            outline: none;
+        }
+    }
+
+    td:focus-within {
+        background: #faf7fd;
+    }
+}
