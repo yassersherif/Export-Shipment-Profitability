@@ -1,7 +1,7 @@
 # Part of Odoo. See LICENSE file for full copyright and licensing details.
 {
     'name': 'Export Shipment Profitability',
-    'version': '19.0.2.0.2',
+    'version': '19.0.2.0.3',
     'summary': 'Export shipments linked to sale orders, with actual cost and profit against the estimate',
     'description': """
 Export Shipment Profitability
@@ -27,7 +27,7 @@ shipment.
   printable shipment profitability report.
 
 It does not replace stock_landed_costs, which capitalizes import costs into
-stock valuation. See the README for the difference.
+stock valuation. 
 """,
     'category': 'Sales/Sales',
     'author': 'Yasser Sherif',

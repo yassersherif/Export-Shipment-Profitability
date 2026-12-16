@@ -6,12 +6,12 @@
         <field name="default" eval="False"/>
         <field name="format">A4</field>
         <field name="orientation">Portrait</field>
-        <field name="margin_top">28</field>
-        <field name="margin_bottom">20</field>
+        <field name="margin_top">10</field>
+        <field name="margin_bottom">16</field>
         <field name="margin_left">7</field>
         <field name="margin_right">7</field>
         <field name="header_line" eval="False"/>
-        <field name="header_spacing">25</field>
+        <field name="header_spacing">0</field>
         <field name="dpi">90</field>
     </record>
 
@@ -31,169 +31,200 @@
         <t t-call="web.html_container">
             <t t-foreach="docs" t-as="o">
                 <t t-set="o" t-value="o.with_context(lang=o.partner_id.lang or o.env.company.partner_id.lang)"/>
-                <t t-call="web.external_layout">
-                    <div class="page">
+                <t t-call="web.basic_layout">
+                    <div class="page eo-page" style="font-size:10px;color:#222;">
+                        <style>
+                            .eo-page table { font-size:10px; }
+                            .eo-page table td, .eo-page table th { font-size:inherit; }
+                            .eo-page table.eo-main { width:100%; border-collapse:collapse; }
+                            .eo-page table.eo-main th, .eo-page table.eo-main td { padding:4px 5px; vertical-align:middle; border:0; border-bottom:1px solid #e6e1ee; word-wrap:break-word; overflow-wrap:break-word; }
+                            .eo-page table.eo-main th { background:#2B1B4A; color:#fff; font-weight:bold; text-align:center; }
+                            .eo-page table.eo-main td.eo-num { text-align:right; white-space:nowrap; }
+                            .eo-page table.eo-main td.eo-txt { text-align:left; }
+                            .eo-page table.eo-main th.eo-numh { text-align:center; }
+                            .eo-page table.eo-main thead { display: table-header-group; }
+                            .eo-page table.eo-main tr { page-break-inside: avoid; }
+                            .eo-page table.eo-summary { border-collapse:collapse; }
+                            .eo-page table.eo-summary td { border:1px solid #ddd7e8; padding:5px 4px; }
+                        </style>
 
-                        <h3 class="mt-0 mb-1">Shipment Profitability</h3>
-                        <p class="text-muted mb-4">
-                            <span t-field="o.name"/>
-                            <span t-if="o.sale_order_id"> &amp;middot; Sale Order <span t-field="o.sale_order_id.name"/></span>
-                        </p>
-
-                        <table class="table table-sm table-borderless mb-4">
+                        <!-- Company header (from the company record) -->
+                        <table style="width:100%;border-collapse:collapse;border-bottom:3px solid #6B2F7F;margin-bottom:12px;">
                             <tr>
-                                <td style="width:25%"><strong>Customer</strong></td>
-                                <td style="width:25%"><span t-field="o.partner_id.name"/></td>
-                                <td style="width:25%"><strong>Status</strong></td>
-                                <td style="width:25%"><span t-field="o.status"/></td>
-                            </tr>
-                            <tr>
-                                <td><strong>Loading Port</strong></td>
-                                <td><span t-field="o.loading_port_id"/></td>
-                                <td><strong>Destination Port</strong></td>
-                                <td><span t-field="o.destination_port_id"/></td>
-                            </tr>
-                            <tr>
-                                <td><strong>Incoterm</strong></td>
-                                <td><span t-field="o.incoterm_id"/></td>
-                                <td><strong>Carrier</strong></td>
-                                <td><span t-field="o.carrier_id.name"/></td>
-                            </tr>
-                            <tr>
-                                <td><strong>Container</strong></td>
-                                <td>
-                                    <span t-field="o.container_number"/>
-                                    <span t-if="o.container_type"> (<span t-field="o.container_type"/>)</span>
+                                <td style="vertical-align:top;padding-bottom:8px;">
+                                    <div style="font-size:15px;font-weight:bold;color:#2B1B4A;"><t t-esc="o.company_id.name"/></div>
+                                    <div style="font-size:8px;line-height:1.35;color:#333;">
+                                        <div t-if="o.company_id.street"><t t-esc="o.company_id.street"/></div>
+                                        <div t-if="o.company_id.street2"><t t-esc="o.company_id.street2"/></div>
+                                        <div t-if="o.company_id.city or o.company_id.state_id or o.company_id.country_id">
+                                            <t t-esc="' '.join([x for x in [o.company_id.city, o.company_id.state_id.name, o.company_id.country_id.name] if x])"/>
+                                        </div>
+                                        <div t-if="o.company_id.vat">VAT: <t t-esc="o.company_id.vat"/></div>
+                                        <div t-if="o.company_id.phone"><t t-esc="o.company_id.phone"/></div>
+                                        <div t-if="o.company_id.email"><t t-esc="o.company_id.email"/></div>
+                                    </div>
                                 </td>
-                                <td><strong>Bill of Lading</strong></td>
-                                <td><span t-field="o.bol_number"/></td>
-                            </tr>
-                            <tr>
-                                <td><strong>Planned Departure</strong></td>
-                                <td><span t-field="o.planned_departure_date"/></td>
-                                <td><strong>Actual Departure</strong></td>
-                                <td><span t-field="o.actual_departure_date"/></td>
-                            </tr>
-                            <tr>
-                                <td><strong>Planned Arrival</strong></td>
-                                <td><span t-field="o.planned_arrival_date"/></td>
-                                <td><strong>Actual Arrival</strong></td>
-                                <td><span t-field="o.actual_arrival_date"/></td>
+                                <td style="vertical-align:top;text-align:right;width:35%;padding-bottom:8px;">
+                                    <img t-if="o.company_id.logo" t-att-src="image_data_uri(o.company_id.logo)" style="max-height:70px;max-width:200px;" alt="Logo"/>
+                                </td>
                             </tr>
                         </table>
 
-                        <h5 class="mt-4">Estimated vs Actual by Category</h5>
-                        <table class="table table-sm">
+                        <!-- Title bar -->
+                        <div style="text-align:center;margin-bottom:10px;">
+                            <div style="display:inline-block;width:62%;background:#6B2F7F;color:#fff;border-radius:5px;padding:7px 10px;">
+                                <div style="font-size:16px;">Shipment Profitability / ربحية الشحنة</div>
+                                <div style="font-size:9px;"><t t-esc="o.name"/> — <t t-esc="o.sale_order_id.name"/> / تقدير مقابل فعلي</div>
+                            </div>
+                        </div>
+
+                        <!-- Info box -->
+                        <table style="width:100%;border-collapse:collapse;border:1px solid #ddd7e8;background:#faf9fc;margin-bottom:10px;table-layout:fixed;">
+                            <tr>
+                                <td style="width:32%;padding:6px 8px;border-right:1px solid #ddd7e8;vertical-align:top;">
+                                    <div style="font-weight:bold;font-size:9px;">Customer / العميل</div>
+                                    <div><t t-esc="o.partner_id.display_name"/></div>
+                                    <div style="font-weight:bold;font-size:9px;margin-top:3px;">Status / الحالة</div>
+                                    <div><span t-field="o.status"/></div>
+                                </td>
+                                <td style="width:36%;padding:6px 8px;border-right:1px solid #ddd7e8;vertical-align:top;">
+                                    <div style="font-weight:bold;font-size:9px;">Route / المسار</div>
+                                    <div><span t-field="o.loading_port_id"/> <span t-if="o.loading_port_id and o.destination_port_id">→</span> <span t-field="o.destination_port_id"/></div>
+                                    <div style="font-weight:bold;font-size:9px;margin-top:3px;">Container / الحاوية</div>
+                                    <div>
+                                        <span t-field="o.container_number"/>
+                                        <span t-if="o.container_type"> (<span t-field="o.container_type"/>)</span>
+                                        <span t-if="o.bol_number"> · B/L <span t-field="o.bol_number"/></span>
+                                    </div>
+                                </td>
+                                <td style="width:32%;padding:6px 8px;vertical-align:top;">
+                                    <div style="font-weight:bold;font-size:9px;">Departure / الإبحار</div>
+                                    <div style="white-space:nowrap;">
+                                        <span t-field="o.planned_departure_date"/>
+                                        <span t-if="o.actual_departure_date"> (<span t-field="o.actual_departure_date"/>)</span>
+                                    </div>
+                                    <div style="font-weight:bold;font-size:9px;margin-top:3px;">Arrival / الوصول</div>
+                                    <div style="white-space:nowrap;">
+                                        <span t-field="o.planned_arrival_date"/>
+                                        <span t-if="o.actual_arrival_date"> (<span t-field="o.actual_arrival_date"/>)</span>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <div style="font-size:8px;color:#555;margin-bottom:5px;">
+                            All amounts are in the company currency / كل المبالغ بعملة الشركة (<t t-esc="o.currency_id.name"/>).
+                            Foreign-currency costs are shown at their value on the cost date.
+                        </div>
+
+                        <!-- Estimated vs actual, by category -->
+                        <t t-set="eo_rows" t-value="o._get_category_comparison()"/>
+                        <table class="eo-main">
+                            <colgroup>
+                                <col style="width:30%"/><col style="width:15%"/><col style="width:15%"/>
+                                <col style="width:17%"/><col style="width:10%"/><col style="width:13%"/>
+                            </colgroup>
                             <thead>
                                 <tr>
-                                    <th>Category</th>
-                                    <th class="text-end">Estimated</th>
-                                    <th class="text-end">Actual</th>
-                                    <th class="text-end">Variance</th>
-                                    <th class="text-end">Share of Actual</th>
+                                    <th style="text-align:left;">Cost Category / فئة التكلفة</th>
+                                    <th class="eo-numh">Estimated<br/>المقدّر</th>
+                                    <th class="eo-numh">Actual<br/>الفعلي</th>
+                                    <th class="eo-numh">Variance<br/>الفرق</th>
+                                    <th class="eo-numh">Var. %</th>
+                                    <th class="eo-numh">Share<br/>النسبة</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr t-foreach="o._get_category_comparison()" t-as="row">
-                                    <td><span t-out="row['label']"/></td>
-                                    <td class="text-end">
-                                        <span t-out="row['estimated']" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
-                                    </td>
-                                    <td class="text-end">
-                                        <span t-out="row['actual']" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
-                                    </td>
-                                    <td class="text-end">
-                                        <span t-out="row['variance']" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
-                                        <span t-if="row['estimated']" class="text-muted">
-                                            (<span t-out="row['variance_pct']" t-options='{"widget": "float", "precision": 1}'/>%)
-                                        </span>
-                                    </td>
-                                    <td class="text-end"><span t-out="row['share']" t-options='{"widget": "float", "precision": 1}'/>%</td>
+                                <tr t-foreach="eo_rows" t-as="row">
+                                    <td class="eo-txt"><span t-out="row['label']"/></td>
+                                    <td class="eo-num"><span t-out="row['estimated']" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/></td>
+                                    <td class="eo-num"><span t-out="row['actual']" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/></td>
+                                    <td class="eo-num"><span t-out="row['variance']" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/></td>
+                                    <td class="eo-num"><span t-out="row['variance_pct']" t-options='{"widget": "float", "precision": 1}'/>%</td>
+                                    <td class="eo-num"><span t-out="row['share']" t-options='{"widget": "float", "precision": 1}'/>%</td>
                                 </tr>
-                                <tr t-if="not o._get_category_comparison()">
-                                    <td colspan="5" class="text-muted">No estimate and no cost line recorded yet.</td>
+                                <tr t-if="not eo_rows">
+                                    <td colspan="6" style="text-align:center;">No estimate and no cost recorded yet / لا يوجد تقدير ولا تكاليف مسجلة</td>
+                                </tr>
+                                <tr style="background:#2B1B4A;color:white;font-weight:bold;">
+                                    <td>Totals / الإجمالي</td>
+                                    <td class="eo-num"><span t-field="o.estimated_cost" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/></td>
+                                    <td class="eo-num"><span t-field="o.actual_cost" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/></td>
+                                    <td class="eo-num"><span t-field="o.variance_amount" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/></td>
+                                    <td class="eo-num"><span t-out="o.variance_pct" t-options='{"widget": "float", "precision": 1}'/>%</td>
+                                    <td class="eo-num">100%</td>
                                 </tr>
                             </tbody>
-                            <tfoot>
-                                <tr class="border-top">
-                                    <th>Total</th>
-                                    <th class="text-end">
-                                        <span t-field="o.estimated_cost" t-options='{"widget": "monetary"}'/>
-                                    </th>
-                                    <th class="text-end">
-                                        <span t-field="o.actual_cost" t-options='{"widget": "monetary"}'/>
-                                    </th>
-                                    <th class="text-end">
-                                        <span t-field="o.variance_amount" t-options='{"widget": "monetary"}'/>
-                                    </th>
-                                    <th/>
+                        </table>
+
+                        <!-- Summary strip -->
+                        <div style="page-break-inside:avoid;">
+                            <div class="text-center" style="background:#ECE8F3;font-weight:bold;padding:4px;margin-top:8px;">Profitability Summary / ملخص الربحية</div>
+                            <table class="table table-sm table-bordered text-center eo-summary" style="width:100%;margin-bottom:6px;">
+                                <tr>
+                                    <td>Revenue<br/><strong style="font-size:14px;"><span t-field="o.revenue_amount" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/></strong></td>
+                                    <td>Estimated Cost<br/><strong style="font-size:14px;"><span t-field="o.estimated_cost" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/></strong></td>
+                                    <td>Actual Cost<br/><strong style="font-size:14px;"><span t-field="o.actual_cost" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/></strong></td>
+                                    <td>Variance<br/><strong style="font-size:14px;"><span t-field="o.variance_amount" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/></strong></td>
+                                    <td style="background:#2B1B4A;color:white;">Actual Profit<br/><strong style="font-size:14px;"><span t-field="o.actual_profit" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/></strong></td>
+                                    <td>Margin<br/><strong style="font-size:14px;"><span t-out="o.margin_pct" t-options='{"widget": "float", "precision": 1}'/>%</strong></td>
                                 </tr>
-                            </tfoot>
-                        </table>
+                            </table>
+                        </div>
 
-                        <h5 class="mt-4">Estimated vs Actual</h5>
-                        <table class="table table-sm" style="width:60%">
-                            <tr>
-                                <td>Revenue (sale order, untaxed)</td>
-                                <td class="text-end"><span t-field="o.revenue_amount"/></td>
-                            </tr>
-                            <tr>
-                                <td>Estimated Cost</td>
-                                <td class="text-end"><span t-field="o.estimated_cost"/></td>
-                            </tr>
-                            <tr>
-                                <td>Actual Cost</td>
-                                <td class="text-end"><span t-field="o.actual_cost"/></td>
-                            </tr>
-                            <tr class="border-top">
-                                <td><strong>Variance (estimate - actual)</strong></td>
-                                <td class="text-end">
-                                    <strong><span t-field="o.variance_amount"/></strong>
-                                    <span t-if="o.estimated_cost" class="text-muted">
-                                        (<span t-out="o.variance_pct" t-options='{"widget": "float", "precision": 1}'/>%)
-                                    </span>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td><strong>Actual Profit</strong></td>
-                                <td class="text-end">
-                                    <strong><span t-field="o.actual_profit"/></strong>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td><strong>Margin</strong></td>
-                                <td class="text-end">
-                                    <strong><span t-out="o.margin_pct" t-options='{"widget": "float", "precision": 1}'/>%</strong>
-                                </td>
-                            </tr>
-                        </table>
-
+                        <!-- Cost lines -->
                         <t t-if="o.cost_line_ids">
-                            <h5 class="mt-4">Cost Lines</h5>
-                            <table class="table table-sm">
+                            <div class="text-center" style="background:#ECE8F3;font-weight:bold;padding:4px;margin-top:10px;">Cost Lines / بنود التكلفة</div>
+                            <table class="eo-main">
+                                <colgroup>
+                                    <col style="width:12%"/><col style="width:34%"/><col style="width:16%"/>
+                                    <col style="width:16%"/><col style="width:22%"/>
+                                </colgroup>
                                 <thead>
                                     <tr>
-                                        <th>Date</th>
-                                        <th>Description</th>
-                                        <th>Category</th>
-                                        <th>Vendor Bill</th>
-                                        <th class="text-end">Amount</th>
+                                        <th style="text-align:left;">Date<br/>التاريخ</th>
+                                        <th style="text-align:left;">Description<br/>البيان</th>
+                                        <th style="text-align:left;">Category<br/>الفئة</th>
+                                        <th style="text-align:left;">Reference<br/>المرجع</th>
+                                        <th class="eo-numh">Amount<br/>المبلغ</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <tr t-foreach="o.cost_line_ids" t-as="line">
-                                        <td><span t-field="line.date"/></td>
-                                        <td><span t-field="line.name"/></td>
-                                        <td><span t-field="line.category"/></td>
-                                        <td><span t-field="line.vendor_bill_id"/></td>
-                                        <td class="text-end"><span t-field="line.amount"/></td>
+                                        <td class="eo-txt"><span t-field="line.date"/></td>
+                                        <td class="eo-txt"><span t-field="line.name"/></td>
+                                        <td class="eo-txt"><span t-field="line.category"/></td>
+                                        <td class="eo-txt"><span t-field="line.reference"/></td>
+                                        <td class="eo-num"><span t-field="line.amount" t-options='{"widget": "monetary", "display_currency": line.currency_id}'/></td>
+                                    </tr>
+                                    <tr style="background:#2B1B4A;color:white;font-weight:bold;">
+                                        <td colspan="4">Total Actual Cost / إجمالي التكلفة الفعلية</td>
+                                        <td class="eo-num"><span t-field="o.actual_cost" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/></td>
                                     </tr>
                                 </tbody>
                             </table>
                         </t>
 
-                        <p t-if="o.notes" class="mt-4"><strong>Notes</strong><br/><span t-field="o.notes"/></p>
+                        <p t-if="o.notes" style="margin-top:10px;"><strong>Notes / ملاحظات</strong><br/><span t-field="o.notes"/></p>
 
+                        <!-- Signatures -->
+                        <div style="page-break-inside:avoid;margin-top:14px;">
+                            <table style="width:100%;margin-top:14px;" class="text-center">
+                                <tr style="font-weight:bold;">
+                                    <td>Prepared by</td><td>Reviewed by</td><td>Approved by</td>
+                                </tr>
+                                <tr style="height:40px;"><td colspan="3"></td></tr>
+                                <tr style="border-top:1px solid #2B1B4A;">
+                                    <td>Name / Signature</td><td>Name / Signature</td><td>Name / Signature</td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <div class="footer">
+                            <div class="text-center" style="font-size:8px;color:#666;border-top:1px solid #ddd7e8;padding-top:3px;">
+                                <t t-esc="o.company_id.name"/> | Shipment Profitability | <t t-esc="o.name"/> | Page <span class="page"/> / <span class="topage"/>
+                            </div>
+                        </div>
                     </div>
                 </t>
             </t>
