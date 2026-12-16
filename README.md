@@ -16,7 +16,6 @@
 | `models/sale_order.py` | يضيف `export_shipment_ids` + زرار Export Shipment اللي بيعمل شحنة من الأمر + زرار الشحنات |
 | `report/exp_out_report.xml` | تقرير QWeb PDF للربحية |
 | `data/exp_out_ports.xml` | 70 ميناء (مصرية + وجهات) |
-| `data/exp_out_sequence.xml` | سيكوينس `exp.out.shipment` |
 | `migrations/19.0.2.0.0/` | ترحيل المواني من نص حر لماستر + تحويل التقدير القديم لبنود |
 
 ---
