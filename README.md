@@ -7,21 +7,17 @@
 
 ## 1) Dev Roadmap :
 
-| الملف | فيه إيه |
+| الملف | فيه |
 |---|---|
-| `__manifest__.py` | البيانات الأساسية + ترتيب تحميل الـXML |
 | `models/exp_out_shipment.py` | الموديل الرئيسي: الشحنة، الحالات، الحسابات، التقرير |
 | `models/exp_out_shipment_cost.py` | بنود التكلفة الفعلية + الثابت `COST_CATEGORIES` |
 | `models/exp_out_shipment_estimate.py` | بنود التكلفة المقدّرة (بند لكل فئة) |
 | `models/exp_out_port.py` | ماستر المواني (UN/LOCODE) |
 | `models/sale_order.py` | يضيف `export_shipment_ids` + زرار Export Shipment اللي بيعمل شحنة من الأمر + زرار الشحنات |
-| `views/*.xml` | list / form / search / pivot لكل موديل + القوائم |
 | `report/exp_out_report.xml` | تقرير QWeb PDF للربحية |
 | `data/exp_out_ports.xml` | 70 ميناء (مصرية + وجهات) |
 | `data/exp_out_sequence.xml` | سيكوينس `exp.out.shipment` |
-| `security/` | مجموعات Export / User و Manager + القواعد + ACL |
 | `migrations/19.0.2.0.0/` | ترحيل المواني من نص حر لماستر + تحويل التقدير القديم لبنود |
-| `tests/test_exp_out_shipment.py` | تيستات post_install |
 
 ---
 
