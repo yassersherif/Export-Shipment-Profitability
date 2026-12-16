@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_exp_out_shipment_cost_list" model="ir.ui.view">
+        <field name="name">exp.out.shipment.cost.list</field>
+        <field name="model">exp.out.shipment.cost</field>
+        <field name="arch" type="xml">
+            <list string="Shipment Costs" editable="bottom">
+                <field name="date"/>
+                <field name="shipment_id"/>
+                <field name="name"/>
+                <field name="category"/>
+                <field name="vendor_bill_id" options="{'no_create': True}"/>
+                <field name="currency_id" groups="base.group_multi_currency"/>
+                <field name="amount" sum="Total"/>
+                <field name="amount_company_currency" sum="Total in Company Currency"/>
+                <field name="company_id" groups="base.group_multi_company" column_invisible="True"/>
+                <field name="company_currency_id" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_exp_out_shipment_cost_form" model="ir.ui.view">
+        <field name="name">exp.out.shipment.cost.form</field>
+        <field name="model">exp.out.shipment.cost</field>
+        <field name="arch" type="xml">
+            <form string="Shipment Cost">
+                <sheet>
+                    <group>
+                        <group string="Cost">
+                            <field name="shipment_id" options="{'no_create': True}"/>
+                            <field name="name"/>
+                            <field name="category"/>
+                            <field name="date"/>
+                        </group>
+                        <group string="Amount">
+                            <field name="currency_id" groups="base.group_multi_currency"/>
+                            <field name="company_currency_id" invisible="1"/>
+                            <field name="amount"/>
+                            <field name="amount_company_currency"/>
+                            <field name="company_id" groups="base.group_multi_company"
+                                   options="{'no_create': True}"/>
+                        </group>
+                    </group>
+                    <group string="Source Document">
+                        <field name="vendor_bill_id" options="{'no_create': True}"/>
+                        <field name="vendor_id"/>
+                        <field name="reference"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_exp_out_shipment_cost_search" model="ir.ui.view">
+        <field name="name">exp.out.shipment.cost.search</field>
+        <field name="model">exp.out.shipment.cost</field>
+        <field name="arch" type="xml">
+            <search string="Shipment Costs">
+                <field name="name"/>
+                <field name="shipment_id"/>
+                <field name="vendor_id"/>
+                <field name="vendor_bill_id"/>
+                <filter name="filter_no_bill" string="Without Vendor Bill" domain="[('vendor_bill_id', '=', False)]"/>
+                <group>
+                    <filter name="group_category" string="Category" context="{'group_by': 'category'}"/>
+                    <filter name="group_shipment" string="Shipment" context="{'group_by': 'shipment_id'}"/>
+                    <filter name="group_vendor" string="Vendor" context="{'group_by': 'vendor_id'}"/>
+                    <filter name="group_month" string="Cost Month" context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_exp_out_shipment_cost" model="ir.actions.act_window">
+        <field name="name">Shipment Costs</field>
+        <field name="res_model">exp.out.shipment.cost</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_exp_out_shipment_cost_search"/>
+    </record>
+
+</odoo>

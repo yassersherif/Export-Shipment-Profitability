@@ -1,0 +1,501 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Seed port master. Codes and official names come from the UNECE UN/LOCODE code
+             list (https://service.unece.org/trade/locode/), checked entry by entry. -->
+        <record id="port_egaly" model="exp.out.port">
+            <field name="code">EGALY</field>
+            <field name="name">Alexandria</field>
+            <field name="unlocode_name">El Iskandariya (Alexandria)</field>
+            <field name="country_id" ref="base.eg"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_egedk" model="exp.out.port">
+            <field name="code">EGEDK</field>
+            <field name="name">El Dekheila</field>
+            <field name="unlocode_name">El Dekheila</field>
+            <field name="country_id" ref="base.eg"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_egdam" model="exp.out.port">
+            <field name="code">EGDAM</field>
+            <field name="name">Damietta</field>
+            <field name="unlocode_name">Dumyat (Damietta)</field>
+            <field name="country_id" ref="base.eg"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_egpsd" model="exp.out.port">
+            <field name="code">EGPSD</field>
+            <field name="name">Port Said</field>
+            <field name="unlocode_name">Port Said</field>
+            <field name="country_id" ref="base.eg"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_egsuz" model="exp.out.port">
+            <field name="code">EGSUZ</field>
+            <field name="name">Suez</field>
+            <field name="unlocode_name">As Suways (Suez)</field>
+            <field name="country_id" ref="base.eg"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_egais" model="exp.out.port">
+            <field name="code">EGAIS</field>
+            <field name="name">Ain Sukhna</field>
+            <field name="unlocode_name">Ain Sukhna</field>
+            <field name="country_id" ref="base.eg"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_egada" model="exp.out.port">
+            <field name="code">EGADA</field>
+            <field name="name">Adabiya</field>
+            <field name="unlocode_name">Al Adabiyah</field>
+            <field name="country_id" ref="base.eg"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_egaki" model="exp.out.port">
+            <field name="code">EGAKI</field>
+            <field name="name">Abu Qir</field>
+            <field name="unlocode_name">Abu Kir</field>
+            <field name="country_id" ref="base.eg"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_egsga" model="exp.out.port">
+            <field name="code">EGSGA</field>
+            <field name="name">Safaga</field>
+            <field name="unlocode_name">Safaga</field>
+            <field name="country_id" ref="base.eg"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_eghrg" model="exp.out.port">
+            <field name="code">EGHRG</field>
+            <field name="name">Hurghada</field>
+            <field name="unlocode_name">Hurghada</field>
+            <field name="country_id" ref="base.eg"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_egnuw" model="exp.out.port">
+            <field name="code">EGNUW</field>
+            <field name="name">Nuweiba</field>
+            <field name="unlocode_name">Nuwaiba</field>
+            <field name="country_id" ref="base.eg"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_egcai" model="exp.out.port">
+            <field name="code">EGCAI</field>
+            <field name="name">Cairo</field>
+            <field name="unlocode_name">El Qahira (Cairo)</field>
+            <field name="country_id" ref="base.eg"/>
+            <field name="port_type">air</field>
+            <field name="notes">Air cargo terminal (UN/LOCODE function 4).</field>
+        </record>
+        <record id="port_egbgb" model="exp.out.port">
+            <field name="code">EGBGB</field>
+            <field name="name">Atakka Dry Port</field>
+            <field name="unlocode_name">Atakka Dry Port</field>
+            <field name="country_id" ref="base.eg"/>
+            <field name="port_type">inland</field>
+            <field name="notes">UN/LOCODE function 1; operated as an inland dry port.</field>
+        </record>
+        <record id="port_itgoa" model="exp.out.port">
+            <field name="code">ITGOA</field>
+            <field name="name">Genoa</field>
+            <field name="unlocode_name">Genova</field>
+            <field name="country_id" ref="base.it"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_itspe" model="exp.out.port">
+            <field name="code">ITSPE</field>
+            <field name="name">La Spezia</field>
+            <field name="unlocode_name">La Spezia</field>
+            <field name="country_id" ref="base.it"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_itliv" model="exp.out.port">
+            <field name="code">ITLIV</field>
+            <field name="name">Livorno</field>
+            <field name="unlocode_name">Livorno</field>
+            <field name="country_id" ref="base.it"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_itnap" model="exp.out.port">
+            <field name="code">ITNAP</field>
+            <field name="name">Naples</field>
+            <field name="unlocode_name">Napoli</field>
+            <field name="country_id" ref="base.it"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_ittrs" model="exp.out.port">
+            <field name="code">ITTRS</field>
+            <field name="name">Trieste</field>
+            <field name="unlocode_name">Trieste</field>
+            <field name="country_id" ref="base.it"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_frleh" model="exp.out.port">
+            <field name="code">FRLEH</field>
+            <field name="name">Le Havre</field>
+            <field name="unlocode_name">Le Havre</field>
+            <field name="country_id" ref="base.fr"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_frmrs" model="exp.out.port">
+            <field name="code">FRMRS</field>
+            <field name="name">Marseille</field>
+            <field name="unlocode_name">Marseille</field>
+            <field name="country_id" ref="base.fr"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_frfos" model="exp.out.port">
+            <field name="code">FRFOS</field>
+            <field name="name">Fos-sur-Mer</field>
+            <field name="unlocode_name">Fos-sur-Mer</field>
+            <field name="country_id" ref="base.fr"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_esbcn" model="exp.out.port">
+            <field name="code">ESBCN</field>
+            <field name="name">Barcelona</field>
+            <field name="unlocode_name">Barcelona</field>
+            <field name="country_id" ref="base.es"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_esvlc" model="exp.out.port">
+            <field name="code">ESVLC</field>
+            <field name="name">Valencia</field>
+            <field name="unlocode_name">Valencia</field>
+            <field name="country_id" ref="base.es"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_esalg" model="exp.out.port">
+            <field name="code">ESALG</field>
+            <field name="name">Algeciras</field>
+            <field name="unlocode_name">Algeciras</field>
+            <field name="country_id" ref="base.es"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_grpir" model="exp.out.port">
+            <field name="code">GRPIR</field>
+            <field name="name">Piraeus</field>
+            <field name="unlocode_name">Piraeus</field>
+            <field name="country_id" ref="base.gr"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_trist" model="exp.out.port">
+            <field name="code">TRIST</field>
+            <field name="name">Istanbul</field>
+            <field name="unlocode_name">Istanbul</field>
+            <field name="country_id" ref="base.tr"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_trmer" model="exp.out.port">
+            <field name="code">TRMER</field>
+            <field name="name">Mersin</field>
+            <field name="unlocode_name">Mersin</field>
+            <field name="country_id" ref="base.tr"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_trali" model="exp.out.port">
+            <field name="code">TRALI</field>
+            <field name="name">Aliaga</field>
+            <field name="unlocode_name">Aliaga</field>
+            <field name="country_id" ref="base.tr"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_nlrtm" model="exp.out.port">
+            <field name="code">NLRTM</field>
+            <field name="name">Rotterdam</field>
+            <field name="unlocode_name">Rotterdam</field>
+            <field name="country_id" ref="base.nl"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_beanr" model="exp.out.port">
+            <field name="code">BEANR</field>
+            <field name="name">Antwerp</field>
+            <field name="unlocode_name">Antwerpen</field>
+            <field name="country_id" ref="base.be"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_deham" model="exp.out.port">
+            <field name="code">DEHAM</field>
+            <field name="name">Hamburg</field>
+            <field name="unlocode_name">Hamburg</field>
+            <field name="country_id" ref="base.de"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_gbfxt" model="exp.out.port">
+            <field name="code">GBFXT</field>
+            <field name="name">Felixstowe</field>
+            <field name="unlocode_name">Felixstowe</field>
+            <field name="country_id" ref="base.uk"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_gbsou" model="exp.out.port">
+            <field name="code">GBSOU</field>
+            <field name="name">Southampton</field>
+            <field name="unlocode_name">Southampton</field>
+            <field name="country_id" ref="base.uk"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_mtmar" model="exp.out.port">
+            <field name="code">MTMAR</field>
+            <field name="name">Marsaxlokk</field>
+            <field name="unlocode_name">Marsaxlokk</field>
+            <field name="country_id" ref="base.mt"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_sajed" model="exp.out.port">
+            <field name="code">SAJED</field>
+            <field name="name">Jeddah</field>
+            <field name="unlocode_name">Jeddah</field>
+            <field name="country_id" ref="base.sa"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_sadmm" model="exp.out.port">
+            <field name="code">SADMM</field>
+            <field name="name">Dammam</field>
+            <field name="unlocode_name">Ad Dammam</field>
+            <field name="country_id" ref="base.sa"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_aejea" model="exp.out.port">
+            <field name="code">AEJEA</field>
+            <field name="name">Jebel Ali</field>
+            <field name="unlocode_name">Jebel Ali</field>
+            <field name="country_id" ref="base.ae"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_aeshj" model="exp.out.port">
+            <field name="code">AESHJ</field>
+            <field name="name">Sharjah</field>
+            <field name="unlocode_name">Sharjah</field>
+            <field name="country_id" ref="base.ae"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_qadoh" model="exp.out.port">
+            <field name="code">QADOH</field>
+            <field name="name">Doha</field>
+            <field name="unlocode_name">Doha</field>
+            <field name="country_id" ref="base.qa"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_kwswk" model="exp.out.port">
+            <field name="code">KWSWK</field>
+            <field name="name">Shuwaikh</field>
+            <field name="unlocode_name">Shuwaikh</field>
+            <field name="country_id" ref="base.kw"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_omsoh" model="exp.out.port">
+            <field name="code">OMSOH</field>
+            <field name="name">Sohar</field>
+            <field name="unlocode_name">Sohar</field>
+            <field name="country_id" ref="base.om"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_omsll" model="exp.out.port">
+            <field name="code">OMSLL</field>
+            <field name="name">Salalah</field>
+            <field name="unlocode_name">Salalah</field>
+            <field name="country_id" ref="base.om"/>
+            <field name="port_type">sea</field>
+            <field name="notes">Container terminal at Salalah, Oman.</field>
+        </record>
+        <record id="port_joaqj" model="exp.out.port">
+            <field name="code">JOAQJ</field>
+            <field name="name">Aqaba</field>
+            <field name="unlocode_name">Al 'Aqabah</field>
+            <field name="country_id" ref="base.jo"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_lbbey" model="exp.out.port">
+            <field name="code">LBBEY</field>
+            <field name="name">Beirut</field>
+            <field name="unlocode_name">Beirut</field>
+            <field name="country_id" ref="base.lb"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_macas" model="exp.out.port">
+            <field name="code">MACAS</field>
+            <field name="name">Casablanca</field>
+            <field name="unlocode_name">Casablanca</field>
+            <field name="country_id" ref="base.ma"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_maptm" model="exp.out.port">
+            <field name="code">MAPTM</field>
+            <field name="name">Tanger Med</field>
+            <field name="unlocode_name">Tanger Med</field>
+            <field name="country_id" ref="base.ma"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_dzalg" model="exp.out.port">
+            <field name="code">DZALG</field>
+            <field name="name">Algiers</field>
+            <field name="unlocode_name">Alger (Algiers)</field>
+            <field name="country_id" ref="base.dz"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_tntun" model="exp.out.port">
+            <field name="code">TNTUN</field>
+            <field name="name">Tunis</field>
+            <field name="unlocode_name">Tunis</field>
+            <field name="country_id" ref="base.tn"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_lytip" model="exp.out.port">
+            <field name="code">LYTIP</field>
+            <field name="name">Tripoli</field>
+            <field name="unlocode_name">Tripoli</field>
+            <field name="country_id" ref="base.ly"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_usnyc" model="exp.out.port">
+            <field name="code">USNYC</field>
+            <field name="name">New York</field>
+            <field name="unlocode_name">New York</field>
+            <field name="country_id" ref="base.us"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_ussav" model="exp.out.port">
+            <field name="code">USSAV</field>
+            <field name="name">Savannah</field>
+            <field name="unlocode_name">Savannah</field>
+            <field name="country_id" ref="base.us"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_ushou" model="exp.out.port">
+            <field name="code">USHOU</field>
+            <field name="name">Houston</field>
+            <field name="unlocode_name">Houston</field>
+            <field name="country_id" ref="base.us"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_uslax" model="exp.out.port">
+            <field name="code">USLAX</field>
+            <field name="name">Los Angeles</field>
+            <field name="unlocode_name">Los Angeles</field>
+            <field name="country_id" ref="base.us"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_camtr" model="exp.out.port">
+            <field name="code">CAMTR</field>
+            <field name="name">Montreal</field>
+            <field name="unlocode_name">Montreal</field>
+            <field name="country_id" ref="base.ca"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_cavan" model="exp.out.port">
+            <field name="code">CAVAN</field>
+            <field name="name">Vancouver</field>
+            <field name="unlocode_name">Vancouver</field>
+            <field name="country_id" ref="base.ca"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_cnsgh" model="exp.out.port">
+            <field name="code">CNSGH</field>
+            <field name="name">Shanghai</field>
+            <field name="unlocode_name">Shanghai</field>
+            <field name="country_id" ref="base.cn"/>
+            <field name="port_type">sea</field>
+            <field name="notes">UN/LOCODE lists CNSHA as Shanghai Hongqiao airport; CNSGH is the Shanghai seaport entry.</field>
+        </record>
+        <record id="port_sgsin" model="exp.out.port">
+            <field name="code">SGSIN</field>
+            <field name="name">Singapore</field>
+            <field name="unlocode_name">Singapore</field>
+            <field name="country_id" ref="base.sg"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_mypkg" model="exp.out.port">
+            <field name="code">MYPKG</field>
+            <field name="name">Port Klang</field>
+            <field name="unlocode_name">Port Klang (Pelabuhan Klang)</field>
+            <field name="country_id" ref="base.my"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_innsa" model="exp.out.port">
+            <field name="code">INNSA</field>
+            <field name="name">Nhava Sheva</field>
+            <field name="unlocode_name">Jawaharlal Nehru (Nhava Sheva)</field>
+            <field name="country_id" ref="base.in"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_lkcmb" model="exp.out.port">
+            <field name="code">LKCMB</field>
+            <field name="name">Colombo</field>
+            <field name="unlocode_name">Colombo</field>
+            <field name="country_id" ref="base.lk"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_pkkhi" model="exp.out.port">
+            <field name="code">PKKHI</field>
+            <field name="name">Karachi</field>
+            <field name="unlocode_name">Karachi</field>
+            <field name="country_id" ref="base.pk"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_bdcgp" model="exp.out.port">
+            <field name="code">BDCGP</field>
+            <field name="name">Chattogram</field>
+            <field name="unlocode_name">Chattogram</field>
+            <field name="country_id" ref="base.bd"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_hkhkg" model="exp.out.port">
+            <field name="code">HKHKG</field>
+            <field name="name">Hong Kong</field>
+            <field name="unlocode_name">Hong Kong</field>
+            <field name="country_id" ref="base.hk"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_krpus" model="exp.out.port">
+            <field name="code">KRPUS</field>
+            <field name="name">Busan</field>
+            <field name="unlocode_name">Busan</field>
+            <field name="country_id" ref="base.kr"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_jptyo" model="exp.out.port">
+            <field name="code">JPTYO</field>
+            <field name="name">Tokyo</field>
+            <field name="unlocode_name">Tokyo</field>
+            <field name="country_id" ref="base.jp"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_kemba" model="exp.out.port">
+            <field name="code">KEMBA</field>
+            <field name="name">Mombasa</field>
+            <field name="unlocode_name">Mombasa</field>
+            <field name="country_id" ref="base.ke"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_tzdar" model="exp.out.port">
+            <field name="code">TZDAR</field>
+            <field name="name">Dar es Salaam</field>
+            <field name="unlocode_name">Dar es Salaam</field>
+            <field name="country_id" ref="base.tz"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_djjib" model="exp.out.port">
+            <field name="code">DJJIB</field>
+            <field name="name">Djibouti</field>
+            <field name="unlocode_name">Djibouti</field>
+            <field name="country_id" ref="base.dj"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_sdpzu" model="exp.out.port">
+            <field name="code">SDPZU</field>
+            <field name="name">Port Sudan</field>
+            <field name="unlocode_name">Port Sudan</field>
+            <field name="country_id" ref="base.sd"/>
+            <field name="port_type">sea</field>
+        </record>
+        <record id="port_zadur" model="exp.out.port">
+            <field name="code">ZADUR</field>
+            <field name="name">Durban</field>
+            <field name="unlocode_name">Durban</field>
+            <field name="country_id" ref="base.za"/>
+            <field name="port_type">sea</field>
+        </record>
+    </data>
+</odoo>

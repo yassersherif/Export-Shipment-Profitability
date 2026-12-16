@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ================= Shipment form ================= -->
+    <record id="view_exp_out_shipment_form" model="ir.ui.view">
+        <field name="name">exp.out.shipment.form</field>
+        <field name="model">exp.out.shipment</field>
+        <field name="arch" type="xml">
+            <form string="Export Shipment">
+                <header>
+                    <button name="action_book" type="object" string="Confirm Booking"
+                            class="btn-primary" invisible="status != 'draft'"/>
+                    <button name="action_start_transit" type="object" string="Start Transit"
+                            class="btn-primary" invisible="status != 'booked'"/>
+                    <button name="action_mark_delivered" type="object" string="Mark Delivered"
+                            class="btn-primary" invisible="status != 'in_transit'"/>
+                    <button name="action_reset_draft" type="object" string="Reset to Draft"
+                            invisible="status not in ('cancelled',)"/>
+                    <button name="action_cancel" type="object" string="Cancel"
+                            invisible="status in ('delivered', 'cancelled')"/>
+                    <field name="status" widget="statusbar"
+                           options="{'clickable': False}"
+                           statusbar_visible="draft,booked,in_transit,delivered"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_cost_lines" type="object"
+                                class="oe_stat_button" icon="fa-money"
+                                invisible="cost_line_count == 0">
+                            <field name="cost_line_count" widget="statinfo" string="Costs"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="Shipment">
+                            <field name="sale_order_id" options="{'no_create': True}"/>
+                            <field name="partner_id" options="{'no_create': True}"/>
+                            <field name="incoterm_id" options="{'no_create': True}"/>
+                            <field name="carrier_id" options="{'no_create': True}"/>
+                            <field name="bol_number"/>
+                            <field name="company_id" groups="base.group_multi_company"
+                                   options="{'no_create': True}"/>
+                        </group>
+                        <group string="Container and Route">
+                            <field name="container_number"/>
+                            <field name="container_type"/>
+                            <field name="loading_port_id" placeholder="Search a port or a UN/LOCODE code"/>
+                            <field name="destination_port_id" placeholder="Search a port or a UN/LOCODE code"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Schedule">
+                            <field name="planned_departure_date"/>
+                            <field name="planned_arrival_date"/>
+                            <field name="actual_departure_date"/>
+                            <field name="actual_arrival_date"/>
+                        </group>
+                        <group string="Profitability">
+                            <field name="currency_id" invisible="1"/>
+                            <field name="revenue_amount"/>
+                            <field name="estimated_cost"/>
+                            <field name="actual_cost"/>
+                            <field name="estimated_profit"/>
+                            <field name="actual_profit"/>
+                            <field name="margin_pct"/>
+                            <field name="variance_amount"/>
+                            <field name="variance_pct"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Estimated Cost" name="estimate">
+                            <div class="d-flex justify-content-end mb-1">
+                                <button name="action_add_missing_categories" type="object"
+                                        string="Add missing categories" class="btn-link"
+                                        help="Add an estimate line for every cost category that has none."/>
+                            </div>
+                            <field name="estimate_line_ids"
+                                   context="{'default_shipment_id': id, 'default_company_id': company_id}">
+                                <list string="Estimated Cost by Category" editable="bottom">
+                                    <field name="category"/>
+                                    <field name="amount" string="Estimated" sum="Estimated"/>
+                                    <field name="actual_amount" sum="Actual"/>
+                                    <field name="variance_amount" sum="Variance"/>
+                                    <field name="variance_pct"/>
+                                    <field name="currency_id" groups="base.group_multi_currency" optional="hide"/>
+                                    <field name="amount_company_currency" optional="hide" sum="Estimated (Company)"/>
+                                    <field name="date" optional="hide"/>
+                                    <field name="company_id" column_invisible="True"/>
+                                    <field name="company_currency_id" column_invisible="True"/>
+                                    <field name="shipment_id" column_invisible="True"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Cost Lines" name="cost_lines">
+                            <div class="d-flex justify-content-end mb-1">
+                                <button name="action_copy_estimate_to_costs" type="object"
+                                        string="Copy from estimate" class="btn-link"
+                                        help="Create a cost line for every estimated category that has none, with the estimated amount. Correct the amounts as the real invoices arrive."/>
+                            </div>
+                            <field name="cost_line_ids"
+                                   context="{'default_shipment_id': id, 'default_company_id': company_id}">
+                                <list string="Shipment Costs" editable="bottom">
+                                    <field name="date"/>
+                                    <field name="name"/>
+                                    <field name="category"/>
+                                    <field name="reference" optional="hide"/>
+                                    <field name="vendor_bill_id" options="{'no_create': True}" optional="hide"/>
+                                    <field name="currency_id" groups="base.group_multi_currency" optional="hide"/>
+                                    <field name="amount" sum="Total"/>
+                                    <field name="amount_company_currency" sum="Total (Company)"/>
+                                    <field name="company_id" column_invisible="True"/>
+                                    <field name="company_currency_id" column_invisible="True"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="notes" placeholder="Anything the next person on this shipment should know."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- ================= Shipment list ================= -->
+    <record id="view_exp_out_shipment_list" model="ir.ui.view">
+        <field name="name">exp.out.shipment.list</field>
+        <field name="model">exp.out.shipment</field>
+        <field name="arch" type="xml">
+            <list string="Export Shipments"
+                  decoration-muted="status == 'cancelled'"
+                  decoration-danger="status != 'cancelled' and actual_profit &lt; 0">
+                <field name="name"/>
+                <field name="sale_order_id"/>
+                <field name="partner_id"/>
+                <field name="loading_port_id" optional="hide"/>
+                <field name="destination_port_id"/>
+                <field name="carrier_id" optional="hide"/>
+                <field name="container_number" optional="hide"/>
+                <field name="planned_departure_date" optional="show"/>
+                <field name="actual_departure_date" optional="hide"/>
+                <field name="status" widget="badge"
+                       decoration-info="status == 'draft'"
+                       decoration-warning="status in ('booked', 'in_transit')"
+                       decoration-success="status == 'delivered'"
+                       decoration-danger="status == 'cancelled'"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="revenue_amount" sum="Revenue"/>
+                <field name="actual_cost" sum="Actual Cost"/>
+                <field name="actual_profit" sum="Actual Profit"/>
+                <field name="margin_pct" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ================= Profitability list ================= -->
+    <record id="view_exp_out_shipment_profitability_list" model="ir.ui.view">
+        <field name="name">exp.out.shipment.profitability.list</field>
+        <field name="model">exp.out.shipment</field>
+        <field name="arch" type="xml">
+            <list string="Shipment Profitability"
+                  create="false" edit="true"
+                  decoration-danger="status != 'cancelled' and actual_profit &lt; 0"
+                  decoration-warning="status != 'cancelled' and actual_profit &gt;= 0 and variance_amount &lt; 0">
+                <field name="name"/>
+                <field name="sale_order_id" optional="show"/>
+                <field name="partner_id"/>
+                <field name="status" widget="badge"
+                       decoration-info="status == 'draft'"
+                       decoration-warning="status in ('booked', 'in_transit')"
+                       decoration-success="status == 'delivered'"
+                       decoration-danger="status == 'cancelled'"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="revenue_amount" sum="Revenue"/>
+                <field name="estimated_cost" sum="Estimated Cost"/>
+                <field name="actual_cost" sum="Actual Cost"/>
+                <field name="variance_amount" sum="Variance"/>
+                <field name="variance_pct"/>
+                <field name="actual_profit" sum="Actual Profit"/>
+                <field name="margin_pct"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ================= Shipment search ================= -->
+    <record id="view_exp_out_shipment_search" model="ir.ui.view">
+        <field name="name">exp.out.shipment.search</field>
+        <field name="model">exp.out.shipment</field>
+        <field name="arch" type="xml">
+            <search string="Export Shipments">
+                <field name="name" string="Shipment" filter_domain="['|', ('name', 'ilike', self), ('container_number', 'ilike', self)]"/>
+                <field name="sale_order_id"/>
+                <field name="partner_id"/>
+                <field name="bol_number"/>
+                <field name="carrier_id"/>
+                <field name="loading_port_id"/>
+                <field name="destination_port_id"/>
+                <filter name="filter_draft" string="Draft" domain="[('status', '=', 'draft')]"/>
+                <filter name="filter_in_transit" string="In Transit" domain="[('status', '=', 'in_transit')]"/>
+                <filter name="filter_delivered" string="Delivered" domain="[('status', '=', 'delivered')]"/>
+                <separator/>
+                <filter name="filter_loss" string="Loss Making" domain="[('actual_profit', '&lt;', 0)]"/>
+                <filter name="filter_variance_over" string="Cost Over Estimate 10%" domain="[('variance_pct', '&lt;', -10)]"/>
+                <filter name="filter_late_arrival" string="Arrived Late"
+                        domain="[('actual_arrival_date', '!=', False), ('planned_arrival_date', '!=', False), ('actual_arrival_date', '&gt;', 'planned_arrival_date')]"/>
+                <group>
+                    <filter name="group_status" string="Status" context="{'group_by': 'status'}"/>
+                    <filter name="group_partner" string="Customer" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_carrier" string="Carrier" context="{'group_by': 'carrier_id'}"/>
+                    <filter name="group_destination" string="Destination Port" context="{'group_by': 'destination_port_id'}"/>
+                    <filter name="group_company" string="Company" context="{'group_by': 'company_id'}"
+                            groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ================= Profitability search ================= -->
+    <record id="view_exp_out_shipment_profitability_search" model="ir.ui.view">
+        <field name="name">exp.out.shipment.profitability.search</field>
+        <field name="model">exp.out.shipment</field>
+        <field name="arch" type="xml">
+            <search string="Shipment Profitability">
+                <field name="name" string="Shipment"/>
+                <field name="sale_order_id"/>
+                <field name="partner_id"/>
+                <filter name="filter_loss" string="Loss Making" domain="[('actual_profit', '&lt;', 0)]"/>
+                <filter name="filter_over_estimate" string="Over Estimate" domain="[('variance_amount', '&lt;', 0)]"/>
+                <filter name="filter_delivered" string="Delivered" domain="[('status', '=', 'delivered')]"/>
+                <separator/>
+                <filter name="filter_my" string="My Shipments"
+                        domain="[('create_uid', '=', uid)]"/>
+                <group>
+                    <filter name="group_partner" string="Customer" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_status" string="Status" context="{'group_by': 'status'}"/>
+                    <filter name="group_destination" string="Destination Port" context="{'group_by': 'destination_port_id'}"/>
+                    <filter name="group_company" string="Company" context="{'group_by': 'company_id'}"
+                            groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ================= Actions ================= -->
+    <record id="action_exp_out_shipment" model="ir.actions.act_window">
+        <field name="name">Shipments</field>
+        <field name="res_model">exp.out.shipment</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_exp_out_shipment_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Track an export shipment</p>
+            <p>Create a shipment for a confirmed sale order, then enter the real costs as the
+               forwarder, customs and bank invoices arrive. The shipment shows its actual profit
+               against the estimate you entered at planning time.</p>
+        </field>
+    </record>
+
+    <record id="action_exp_out_shipment_profitability" model="ir.actions.act_window">
+        <field name="name">Profitability</field>
+        <field name="res_model">exp.out.shipment</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_exp_out_shipment_profitability_list')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('view_exp_out_shipment_form')})]"/>
+        <field name="search_view_id" ref="view_exp_out_shipment_profitability_search"/>
+        <field name="context">{'search_default_group_partner': 0}</field>
+    </record>
+
+</odoo>

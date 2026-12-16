@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="paperformat_exp_out_shipment" model="report.paperformat">
+        <field name="name">Export Shipment A4</field>
+        <field name="default" eval="False"/>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">28</field>
+        <field name="margin_bottom">20</field>
+        <field name="margin_left">7</field>
+        <field name="margin_right">7</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">25</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="action_report_exp_out_shipment_profitability" model="ir.actions.report">
+        <field name="name">Shipment Profitability</field>
+        <field name="model">exp.out.shipment</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">exp_out.report_shipment_profitability</field>
+        <field name="report_file">exp_out.report_shipment_profitability</field>
+        <field name="print_report_name">'Shipment Profitability - %s' % (object.name)</field>
+        <field name="paperformat_id" ref="paperformat_exp_out_shipment"/>
+        <field name="binding_model_id" ref="model_exp_out_shipment"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_shipment_profitability">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-set="o" t-value="o.with_context(lang=o.partner_id.lang or o.env.company.partner_id.lang)"/>
+                <t t-call="web.external_layout">
+                    <div class="page">
+
+                        <h3 class="mt-0 mb-1">Shipment Profitability</h3>
+                        <p class="text-muted mb-4">
+                            <span t-field="o.name"/>
+                            <span t-if="o.sale_order_id"> &amp;middot; Sale Order <span t-field="o.sale_order_id.name"/></span>
+                        </p>
+
+                        <table class="table table-sm table-borderless mb-4">
+                            <tr>
+                                <td style="width:25%"><strong>Customer</strong></td>
+                                <td style="width:25%"><span t-field="o.partner_id.name"/></td>
+                                <td style="width:25%"><strong>Status</strong></td>
+                                <td style="width:25%"><span t-field="o.status"/></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Loading Port</strong></td>
+                                <td><span t-field="o.loading_port_id"/></td>
+                                <td><strong>Destination Port</strong></td>
+                                <td><span t-field="o.destination_port_id"/></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Incoterm</strong></td>
+                                <td><span t-field="o.incoterm_id"/></td>
+                                <td><strong>Carrier</strong></td>
+                                <td><span t-field="o.carrier_id.name"/></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Container</strong></td>
+                                <td>
+                                    <span t-field="o.container_number"/>
+                                    <span t-if="o.container_type"> (<span t-field="o.container_type"/>)</span>
+                                </td>
+                                <td><strong>Bill of Lading</strong></td>
+                                <td><span t-field="o.bol_number"/></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Planned Departure</strong></td>
+                                <td><span t-field="o.planned_departure_date"/></td>
+                                <td><strong>Actual Departure</strong></td>
+                                <td><span t-field="o.actual_departure_date"/></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Planned Arrival</strong></td>
+                                <td><span t-field="o.planned_arrival_date"/></td>
+                                <td><strong>Actual Arrival</strong></td>
+                                <td><span t-field="o.actual_arrival_date"/></td>
+                            </tr>
+                        </table>
+
+                        <h5 class="mt-4">Estimated vs Actual by Category</h5>
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Category</th>
+                                    <th class="text-end">Estimated</th>
+                                    <th class="text-end">Actual</th>
+                                    <th class="text-end">Variance</th>
+                                    <th class="text-end">Share of Actual</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o._get_category_comparison()" t-as="row">
+                                    <td><span t-out="row['label']"/></td>
+                                    <td class="text-end">
+                                        <span t-out="row['estimated']" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                    </td>
+                                    <td class="text-end">
+                                        <span t-out="row['actual']" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                    </td>
+                                    <td class="text-end">
+                                        <span t-out="row['variance']" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                        <span t-if="row['estimated']" class="text-muted">
+                                            (<span t-out="row['variance_pct']" t-options='{"widget": "float", "precision": 1}'/>%)
+                                        </span>
+                                    </td>
+                                    <td class="text-end"><span t-out="row['share']" t-options='{"widget": "float", "precision": 1}'/>%</td>
+                                </tr>
+                                <tr t-if="not o._get_category_comparison()">
+                                    <td colspan="5" class="text-muted">No estimate and no cost line recorded yet.</td>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr class="border-top">
+                                    <th>Total</th>
+                                    <th class="text-end">
+                                        <span t-field="o.estimated_cost" t-options='{"widget": "monetary"}'/>
+                                    </th>
+                                    <th class="text-end">
+                                        <span t-field="o.actual_cost" t-options='{"widget": "monetary"}'/>
+                                    </th>
+                                    <th class="text-end">
+                                        <span t-field="o.variance_amount" t-options='{"widget": "monetary"}'/>
+                                    </th>
+                                    <th/>
+                                </tr>
+                            </tfoot>
+                        </table>
+
+                        <h5 class="mt-4">Estimated vs Actual</h5>
+                        <table class="table table-sm" style="width:60%">
+                            <tr>
+                                <td>Revenue (sale order, untaxed)</td>
+                                <td class="text-end"><span t-field="o.revenue_amount"/></td>
+                            </tr>
+                            <tr>
+                                <td>Estimated Cost</td>
+                                <td class="text-end"><span t-field="o.estimated_cost"/></td>
+                            </tr>
+                            <tr>
+                                <td>Actual Cost</td>
+                                <td class="text-end"><span t-field="o.actual_cost"/></td>
+                            </tr>
+                            <tr class="border-top">
+                                <td><strong>Variance (estimate - actual)</strong></td>
+                                <td class="text-end">
+                                    <strong><span t-field="o.variance_amount"/></strong>
+                                    <span t-if="o.estimated_cost" class="text-muted">
+                                        (<span t-out="o.variance_pct" t-options='{"widget": "float", "precision": 1}'/>%)
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Actual Profit</strong></td>
+                                <td class="text-end">
+                                    <strong><span t-field="o.actual_profit"/></strong>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Margin</strong></td>
+                                <td class="text-end">
+                                    <strong><span t-out="o.margin_pct" t-options='{"widget": "float", "precision": 1}'/>%</strong>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <t t-if="o.cost_line_ids">
+                            <h5 class="mt-4">Cost Lines</h5>
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Description</th>
+                                        <th>Category</th>
+                                        <th>Vendor Bill</th>
+                                        <th class="text-end">Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="o.cost_line_ids" t-as="line">
+                                        <td><span t-field="line.date"/></td>
+                                        <td><span t-field="line.name"/></td>
+                                        <td><span t-field="line.category"/></td>
+                                        <td><span t-field="line.vendor_bill_id"/></td>
+                                        <td class="text-end"><span t-field="line.amount"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </t>
+
+                        <p t-if="o.notes" class="mt-4"><strong>Notes</strong><br/><span t-field="o.notes"/></p>
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>

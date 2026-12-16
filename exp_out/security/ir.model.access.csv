@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_exp_out_shipment_user,exp.out.shipment.user,model_exp_out_shipment,group_exp_out_user,1,1,1,0
+access_exp_out_shipment_manager,exp.out.shipment.manager,model_exp_out_shipment,group_exp_out_manager,1,1,1,1
+access_exp_out_shipment_cost_user,exp.out.shipment.cost.user,model_exp_out_shipment_cost,group_exp_out_user,1,1,1,1
+access_exp_out_shipment_estimate_user,exp.out.shipment.estimate.user,model_exp_out_shipment_estimate,group_exp_out_user,1,1,1,1
+access_exp_out_port_user,exp.out.port.user,model_exp_out_port,group_exp_out_user,1,0,0,0
+access_exp_out_port_manager,exp.out.port.manager,model_exp_out_port,group_exp_out_manager,1,1,1,1

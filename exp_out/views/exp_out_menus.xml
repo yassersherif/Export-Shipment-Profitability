@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_exp_out_root"
+              name="Export"
+              web_icon="exp_out,static/description/icon.png"
+              sequence="35"
+              groups="group_exp_out_user"/>
+
+    <menuitem id="menu_exp_out_shipments"
+              name="Shipments"
+              parent="menu_exp_out_root"
+              action="action_exp_out_shipment"
+              sequence="10"/>
+
+    <menuitem id="menu_exp_out_reporting"
+              name="Reporting"
+              parent="menu_exp_out_root"
+              sequence="20"/>
+
+    <menuitem id="menu_exp_out_profitability"
+              name="Profitability"
+              parent="menu_exp_out_reporting"
+              action="action_exp_out_shipment_profitability"
+              sequence="10"/>
+
+    <menuitem id="menu_exp_out_profitability_category"
+              name="Profitability by Category"
+              parent="menu_exp_out_reporting"
+              action="action_exp_out_shipment_estimate"
+              sequence="15"/>
+
+    <menuitem id="menu_exp_out_costs"
+              name="Shipment Costs"
+              parent="menu_exp_out_reporting"
+              action="action_exp_out_shipment_cost"
+              sequence="20"/>
+
+    <menuitem id="menu_exp_out_configuration"
+              name="Configuration"
+              parent="menu_exp_out_root"
+              groups="group_exp_out_manager"
+              sequence="90"/>
+
+    <menuitem id="menu_exp_out_ports"
+              name="Ports"
+              parent="menu_exp_out_configuration"
+              action="action_exp_out_port"
+              sequence="10"/>
+
+</odoo>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_exp_out_shipment_estimate_list" model="ir.ui.view">
+        <field name="name">exp.out.shipment.estimate.list</field>
+        <field name="model">exp.out.shipment.estimate</field>
+        <field name="arch" type="xml">
+            <list string="Profitability by Category"
+                  create="false" edit="false"
+                  decoration-danger="variance_amount &lt; 0"
+                  decoration-success="variance_amount &gt; 0">
+                <field name="shipment_id"/>
+                <field name="category"/>
+                <field name="company_currency_id" column_invisible="True"/>
+                <field name="amount_company_currency" string="Estimated" sum="Estimated"/>
+                <field name="actual_amount" sum="Actual"/>
+                <field name="variance_amount" sum="Variance"/>
+                <field name="variance_pct"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_exp_out_shipment_estimate_pivot" model="ir.ui.view">
+        <field name="name">exp.out.shipment.estimate.pivot</field>
+        <field name="model">exp.out.shipment.estimate</field>
+        <field name="arch" type="xml">
+            <pivot string="Profitability by Category">
+                <field name="category" type="row"/>
+                <field name="amount_company_currency" type="measure"/>
+                <field name="actual_amount" type="measure"/>
+                <field name="variance_amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_exp_out_shipment_estimate_search" model="ir.ui.view">
+        <field name="name">exp.out.shipment.estimate.search</field>
+        <field name="model">exp.out.shipment.estimate</field>
+        <field name="arch" type="xml">
+            <search string="Profitability by Category">
+                <field name="shipment_id"/>
+                <field name="category"/>
+                <filter name="filter_with_amounts" string="With an Amount"
+                        domain="['|', ('amount_company_currency', '!=', 0), ('actual_amount', '!=', 0)]"/>
+                <filter name="filter_over_estimate" string="Over Estimate"
+                        domain="[('variance_amount', '&lt;', 0)]"/>
+                <group>
+                    <filter name="group_category" string="Cost Category" context="{'group_by': 'category'}"/>
+                    <filter name="group_shipment" string="Shipment" context="{'group_by': 'shipment_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_exp_out_shipment_estimate" model="ir.actions.act_window">
+        <field name="name">Profitability by Category</field>
+        <field name="res_model">exp.out.shipment.estimate</field>
+        <field name="view_mode">list,pivot</field>
+        <field name="search_view_id" ref="view_exp_out_shipment_estimate_search"/>
+        <field name="context">{'search_default_filter_with_amounts': 1}</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_order_form_inherit_exp_out" model="ir.ui.view">
+        <field name="name">sale.order.form.exp_out</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_create_export_shipment" type="object"
+                        class="oe_stat_button" icon="fa-ship"
+                        string="Export Shipment"
+                        invisible="state not in ('sale', 'done')"/>
+                <button name="action_view_export_shipments" type="object"
+                        class="oe_stat_button" icon="fa-ship"
+                        invisible="export_shipment_count == 0">
+                    <field name="export_shipment_count" widget="statinfo" string="Shipments"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

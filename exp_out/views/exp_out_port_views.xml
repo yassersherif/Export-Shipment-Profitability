@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_exp_out_port_list" model="ir.ui.view">
+        <field name="name">exp.out.port.list</field>
+        <field name="model">exp.out.port</field>
+        <field name="arch" type="xml">
+            <list string="Ports" editable="bottom">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="unlocode_name" optional="hide"/>
+                <field name="country_id"/>
+                <field name="port_type"/>
+                <field name="notes" optional="hide"/>
+                <field name="active" optional="hide" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_exp_out_port_form" model="ir.ui.view">
+        <field name="name">exp.out.port.form</field>
+        <field name="model">exp.out.port</field>
+        <field name="arch" type="xml">
+            <form string="Port">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_shipments" type="object"
+                                class="oe_stat_button" icon="fa-ship"
+                                invisible="shipment_count == 0">
+                            <field name="shipment_count" widget="statinfo" string="Shipments"/>
+                        </button>
+                    </div>
+                    <group>
+                        <group string="Port">
+                            <field name="code" placeholder="EGALY"/>
+                            <field name="name" placeholder="Alexandria"/>
+                            <field name="country_id" options="{'no_create': True}"/>
+                            <field name="port_type"/>
+                            <field name="active"/>
+                        </group>
+                        <group string="Source">
+                            <field name="unlocode_name"/>
+                            <field name="notes"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_exp_out_port_search" model="ir.ui.view">
+        <field name="name">exp.out.port.search</field>
+        <field name="model">exp.out.port</field>
+        <field name="arch" type="xml">
+            <search string="Ports">
+                <field name="code" string="UN/LOCODE"/>
+                <field name="name"/>
+                <field name="country_id"/>
+                <filter name="filter_sea" string="Sea" domain="[('port_type', '=', 'sea')]"/>
+                <filter name="filter_air" string="Air" domain="[('port_type', '=', 'air')]"/>
+                <filter name="filter_inland" string="Inland" domain="[('port_type', '=', 'inland')]"/>
+                <separator/>
+                <filter name="filter_inactive" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_country" string="Country" context="{'group_by': 'country_id'}"/>
+                    <filter name="group_type" string="Type" context="{'group_by': 'port_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_exp_out_port" model="ir.actions.act_window">
+        <field name="name">Ports</field>
+        <field name="res_model">exp.out.port</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_exp_out_port_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add a port</p>
+            <p>Ports carry their UN/LOCODE code, so a shipment can be found by the code
+               printed on the bill of lading as well as by the port name.</p>
+        </field>
+    </record>
+
+</odoo>
